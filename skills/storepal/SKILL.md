@@ -1,6 +1,6 @@
 ---
 name: storepal
-description: Prepare and publish an app's privacy policy or terms of service with hosted URLs, add a feedback entry so users can send messages, and show what changed after an app upgrade using StorePal. Also handles FAQ and policy updates after data-use changes. Use for these outcomes even when the user does not mention StorePal or a Skill.
+description: Prepare and publish an app's privacy policy or terms of service with hosted URLs, add a feedback entry so users can send messages, and show what changed after an app upgrade using StorePal. Native integration supports Android (Kotlin/Java), iOS and macOS. Also handles FAQ and policy updates after data-use changes. Use for these outcomes even when the user does not mention StorePal or a Skill.
 ---
 
 # StorePal
@@ -73,20 +73,32 @@ Do only the requested task. Support pages with a contact form exist when an app 
 
 Icon uploads work on Free and Pro. The CLI checks the local file before creating an app, compares its hash with the upload response, and reads back the saved icon URL (`icon_verified`); check the image on the hosted page separately. If icon setup fails after app creation, retry the same owned slug and file or run `apps icon set`; do not create another app. Repeating the same file keeps the current icon URL. An icon upload does not modify page content.
 
-For an in-app feedback or contact request, the default simple path is an app entry that opens the hosted support form; this works on Free and does not require a native runtime API key. Reuse the project's existing navigation or browser-opening conventions, add the actual support URL, then identify and check the modified entry and the form. If the user explicitly wants a native form or an existing integration requires one, inspect the matching runtime documentation and app-scoped credentials. Creating a support page does not prove the app was changed. The current CLI has no developer inbox-reading or developer-reply command. Do not promise autonomous feedback processing or background monitoring.
+For an in-app feedback or contact request, the default simple path is an app entry that opens the hosted support form; this works on Free and does not require a native runtime API key. Reuse the project's existing navigation or browser-opening conventions, add the actual support URL, then identify and check the modified entry and the form. If the user explicitly wants a native form or an existing integration requires one, follow the native SDK section below. Creating a support page does not prove the app was changed. The current CLI has no developer inbox-reading or developer-reply command. Do not promise autonomous feedback processing or background monitoring.
+
+## Native SDK integration
+
+Inspect the existing app before choosing the integration. Preserve its language, UI framework, startup flow, and any installed SDK. Native SDKs and runtime API access work on Free and Pro.
+
+| Platform | Integration |
+| --- | --- |
+| Android 6.0+ (API 23) | Kotlin SDK with Compose screens and Activity entry points for Java/View apps. Read [Android integration](references/android.md) for installation, setup, and update prompts; source and released examples are in [StorePalAndroid](https://github.com/xiao99xiao/StorePalAndroid). |
+| iOS 16+ and macOS 13+ | Swift Package Manager SDK with SwiftUI, UIKit, and AppKit entry points. Read the [StorePalFeedback README](https://github.com/xiao99xiao/StorePalFeedback#readme) for the products and presenters matching the target platform. |
+| Other platforms or custom UI | Read the [integration guide and REST API](https://storepal.app/native-sdk). Native Android screens require an Android host; use the core client or REST API only when building a different UI. |
+
+Use the selected app's `sp_live_` runtime key from the existing project configuration. If it is missing, have the user create it in Dashboard → Integrations; CLI login does not create a runtime key. Keep `sp_user_` on the developer's machine. Publish release content with the CLI or dashboard, then let the SDK read it. Check the installed app separately from publishing the content.
 
 ## Show what's new after an app update
 
 The main outcome is that users see the changes inside the app after upgrading. A public release-history URL is a secondary result.
 
 1. Establish the target version and change range from the project; ask if ambiguous. Summarize user-visible changes from confirmed work. Check existing releases before publishing so a retry does not add a duplicate. If the user only requested content, finish that request without adding an app integration.
-2. When asked for the in-app prompt, inspect the platform, existing startup flow, and any installed StorePal integration. Use the matching SDK or API documentation; do not assume a macOS SDK works on every platform. For the API, request the installed app version with `GET /api/v1/releases?version=<version>` and the app's selected language, rather than displaying an unrelated latest release.
+2. When asked for the in-app prompt, follow the native SDK section above for the project's platform. Match the installed Android `versionName` or Apple `CFBundleShortVersionString` exactly. For the API, request that version with `GET /api/v1/releases?version=<version>` and the app's selected language, rather than displaying an unrelated latest release.
 3. In-app runtime access and publishing release content are included on every plan. Verify the app integration before reporting that it works. Use an app-scoped `sp_live_` credential via the project's existing configuration workflow. Never embed the account-wide `sp_user_` CLI credential in an app, print tokens, or purchase a plan without authorization.
 4. Make the project change so the prompt appears once after upgrading, skips the first install, and does not block startup if content is unavailable. Follow existing app conventions for presenting and dismissing it. Fetching or dismissing the same version must not cause repeated prompts on every launch.
 5. Check the published content and the app behavior separately. Verify an upgrade, another launch on the same version, a first install, and missing or unreachable content when the environment allows. A successful content publish or API read is not proof of an in-app prompt. Report what was implemented and checked, and any remaining integration step. Lead the result with the user-visible behavior, not the public URL.
 
 ## Access and external stores
 
-The local `sp_user_` credential manages all apps in the StorePal account and works on Free and Pro. It is distinct from an app-scoped `sp_live_` key for native runtime integration. Install and login do not buy a subscription or authorize App Store Connect.
+The local `sp_user_` credential manages all apps in the StorePal account and works on Free and Pro. Publish policies, FAQ and release notes with this trusted CLI credential or the dashboard. An app-scoped `sp_live_` key is extractable and permits runtime reads, feedback submission and conversation access with a saved private conversation token; it cannot publish, edit, delete, or translate content. Email-based conversation lookup remains temporarily available for old SDK compatibility and will be disabled after migration; do not use it for new integrations or treat an email address as proof of identity. Never embed `sp_user_` in an app to work around a 403. Install and login do not buy a subscription or authorize App Store Connect.
 
 Only update App Store Connect when the user requests it and an authorized store tool is available. Use that tool's current documentation for field mappings. Returning a StorePal URL does not mean store metadata was updated.
