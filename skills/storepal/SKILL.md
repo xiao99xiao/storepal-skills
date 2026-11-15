@@ -91,6 +91,8 @@ Use the selected app's `sp_live_` runtime key from the existing project configur
 
 The main outcome is that users see the changes inside the app after upgrading. A public release-history URL is a secondary result.
 
+Write release notes as Markdown in every language. For unordered lists, start each item on its own line with an ASCII hyphen followed by a space (`- `); never use literal bullet characters such as `•`, `●` or `・` as list markers, because they render as plain text rather than list items. Leave a blank line before each list. Before uploading or updating release notes, convert any such bullet markers in source text or translations to `- ` while preserving the text and nesting.
+
 1. Establish the target version and change range from the project; ask if ambiguous. Summarize user-visible changes from confirmed work. Check existing releases before publishing so a retry does not add a duplicate. If the user only requested content, finish that request without adding an app integration.
 2. When asked for the in-app prompt, follow the native SDK section above for the project's platform. Match the installed Android `versionName` or Apple `CFBundleShortVersionString` exactly. For the API, request that version with `GET /api/v1/releases?version=<version>` and the app's selected language, rather than displaying an unrelated latest release.
 3. In-app runtime access and publishing release content are included on every plan. Verify the app integration before reporting that it works. Use an app-scoped `sp_live_` credential via the project's existing configuration workflow. Never embed the account-wide `sp_user_` CLI credential in an app, print tokens, or purchase a plan without authorization.
