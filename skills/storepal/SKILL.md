@@ -91,6 +91,10 @@ Use the selected app's `sp_live_` runtime key from the existing project configur
 
 The main outcome is that users see the changes inside the app after upgrading. A public release-history URL is a secondary result.
 
+When preparing or publishing release notes, default to multilingual coverage: inspect the app's localization resources and existing release notes, then include the union of the app's supported languages and the languages already used in its release history. An explicit user language restriction takes precedence. Do not default to only English or the AI conversation language. If neither source identifies the target languages, ask a focused question rather than inventing a language list.
+
+Prepare the translations in the user's AI workflow and, when publishing is authorized, upload every target language to the same version with the same release date using the available publishing interface. Keep the meaning consistent across languages. Read back each language and verify the saved text; a default-language fallback does not count as a translation. Report the verified languages and any missing or failed uploads instead of claiming multilingual publication from a single-language upload.
+
 Write release notes as Markdown in every language. For unordered lists, start each item on its own line with an ASCII hyphen followed by a space (`- `); never use literal bullet characters such as `•`, `●` or `・` as list markers, because they render as plain text rather than list items. Leave a blank line before each list. Before uploading or updating release notes, convert any such bullet markers in source text or translations to `- ` while preserving the text and nesting.
 
 1. Establish the target version and change range from the project; ask if ambiguous. Summarize user-visible changes from confirmed work. Check existing releases before publishing so a retry does not add a duplicate. If the user only requested content, finish that request without adding an app integration.
