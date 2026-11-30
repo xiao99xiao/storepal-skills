@@ -24,6 +24,8 @@ When creating your app, the AI looks for its existing project icon and uploads i
 
 - “We added accounts. Check and update this app’s privacy policy too.”
 - “Prepare this app’s terms of service and a URL. Show me the text first.”
+- “Read the log attached to the latest feedback and tell me what failed.”
+- “Add a Japanese version of the FAQ and a Brazilian Portuguese version of the terms.”
 - “Add a feedback option in the app’s settings so users can send me a message.”
 - “Add native feedback and an update prompt to my Android app. Keep its existing Kotlin or Java UI.”
 - “Show users what changed the first time they open the app after an update.”
