@@ -7,6 +7,8 @@ description: Prepare and publish an app's privacy policy or terms of service wit
 
 Work in the user's existing app project. Finish the requested outcome: a published page, a support entry, an answer grounded in feedback and its files, or an in-app What's New prompt. Installing this Skill is only setup. Use the CLI (0.2.0 or newer) with the user's StorePal account. Free accounts can publish pages for up to five apps, including their app icons. The user's existing AI prepares the content; StorePal hosts it. Every feature, including runtime API access, attachments, webhooks and in-app update prompts, is included on Free. Pro only adds unlimited apps.
 
+If the npm registry's `storepal@latest` is older than 0.2.0, use the versioned CLI from StorePal's public release for the commands below. Replace `npx --yes storepal@latest` with `npx --yes --package=https://github.com/xiao99xiao/storepal-skills/releases/download/cli-v0.2.0/storepal-0.2.0.tgz storepal`. Both use the existing developer login.
+
 ## Recognize the user's goal
 
 Users describe what they want their app to do. Do not require the StorePal name, an explicit Skill invocation, command names, or a fixed phrase. These are examples, not keywords to match:
